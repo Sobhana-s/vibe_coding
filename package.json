@@ -1,0 +1,140 @@
+{
+  "name": "deployment-tracker-pro",
+  "displayName": "Deployment Tracker Pro",
+  "description": "Advanced deployment tracking and monitoring extension with Neo4j integration",
+  "version": "1.0.0",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "*"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "deploymentTracker.showDashboard",
+        "title": "Open Deployment Dashboard",
+        "category": "Deployment Tracker",
+        "icon": "$(dashboard)"
+      },
+      {
+        "command": "deploymentTracker.configureNeo4j",
+        "title": "Configure Neo4j Connection",
+        "category": "Deployment Tracker",
+        "icon": "$(settings-gear)"
+      },
+      {
+        "command": "deploymentTracker.refreshData",
+        "title": "Refresh Deployment Data",
+        "category": "Deployment Tracker",
+        "icon": "$(refresh)"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "deploymentTracker.showDashboard"
+        },
+        {
+          "command": "deploymentTracker.configureNeo4j"
+        },
+        {
+          "command": "deploymentTracker.refreshData"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "deploymentTracker.showDashboard",
+          "when": "resourceExtname == .md",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Deployment Tracker Pro",
+      "properties": {
+        "deploymentTracker.neo4j.uri": {
+          "type": "string",
+          "default": "neo4j://localhost:7687",
+          "description": "Neo4j database URI"
+        },
+        "deploymentTracker.neo4j.username": {
+          "type": "string",
+          "default": "neo4j",
+          "description": "Neo4j username"
+        },
+        "deploymentTracker.neo4j.password": {
+          "type": "string",
+          "default": "",
+          "description": "Neo4j password"
+        },
+        "deploymentTracker.neo4j.database": {
+          "type": "string",
+          "default": "neo4j",
+          "description": "Neo4j database name"
+        },
+        "deploymentTracker.ui.theme": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "light",
+            "dark"
+          ],
+          "default": "auto",
+          "description": "UI theme preference"
+        },
+        "deploymentTracker.ui.animations": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable UI animations"
+        },
+        "deploymentTracker.data.autoRefresh": {
+          "type": "boolean",
+          "default": false,
+          "description": "Auto-refresh deployment data"
+        },
+        "deploymentTracker.data.refreshInterval": {
+          "type": "number",
+          "default": 30,
+          "description": "Auto-refresh interval in seconds"
+        }
+      }
+    },
+    "keybindings": [
+      {
+        "command": "deploymentTracker.showDashboard",
+        "key": "ctrl+shift+d",
+        "mac": "cmd+shift+d"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/assert": "^1.5.11",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^16.18.126",
+    "@types/vscode": "^1.74.0",
+    "@typescript-eslint/eslint-plugin": "^5.45.0",
+    "@typescript-eslint/parser": "^5.45.0",
+    "@vscode/test-electron": "^2.2.0",
+    "eslint": "^8.28.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^4.9.4"
+  },
+  "dependencies": {
+    "neo4j-driver": "^5.28.1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
